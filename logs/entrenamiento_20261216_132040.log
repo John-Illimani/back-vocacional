@@ -1,0 +1,5 @@
+2026-12-16 13:20:40,901 | INFO | ======================================================================
+2026-12-16 13:20:40,901 | INFO | FASE 1: Carga y validación del dataset
+2026-12-16 13:20:40,902 | INFO | ======================================================================
+2026-12-16 13:20:40,904 | ERROR | ❌ Error: No se encontró 'dataset_vocacional_elite_UNICO.csv'
+2026-12-16 13:20:40,904 | ERROR |    Ejecuta primero el script generador del dataset.

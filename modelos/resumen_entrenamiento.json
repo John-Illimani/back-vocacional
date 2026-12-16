@@ -1,0 +1,79 @@
+{
+  "fecha_entrenamiento": "2026-12-16T19:42:38.953973",
+  "dataset_filas": 63996,
+  "n_areas": 8,
+  "features_engineered": 81,
+  "tamano_modelos_mb": 35.19,
+  "modelo_areas": {
+    "accuracy_top1": 0.717,
+    "accuracy_top3": 0.9642,
+    "log_loss": 0.7558,
+    "pct_ambiguos": 18.5
+  },
+  "modelos_carreras": {
+    "Artes y Diseño": {
+      "n_datos": 8000,
+      "n_carreras": 4,
+      "accuracy_top1": 0.5619,
+      "accuracy_top3": 0.9475,
+      "log_loss": 1.04,
+      "pct_ambiguos": 39.8
+    },
+    "Ciencias Agrícolas": {
+      "n_datos": 8000,
+      "n_carreras": 2,
+      "accuracy_top1": 0.6781,
+      "accuracy_top3": 1.0,
+      "log_loss": 0.5933,
+      "pct_ambiguos": 0.0
+    },
+    "Ciencias Económicas y Financieras": {
+      "n_datos": 8000,
+      "n_carreras": 5,
+      "accuracy_top1": 0.5944,
+      "accuracy_top3": 0.9387,
+      "log_loss": 0.9355,
+      "pct_ambiguos": 40.4
+    },
+    "Ciencias Puras y Naturales": {
+      "n_datos": 7998,
+      "n_carreras": 6,
+      "accuracy_top1": 0.5356,
+      "accuracy_top3": 0.8569,
+      "log_loss": 1.1826,
+      "pct_ambiguos": 68.9
+    },
+    "Ciencias Sociales y Humanidades": {
+      "n_datos": 8000,
+      "n_carreras": 8,
+      "accuracy_top1": 0.4881,
+      "accuracy_top3": 0.8,
+      "log_loss": 1.4513,
+      "pct_ambiguos": 78.8
+    },
+    "Ciencias de la Salud": {
+      "n_datos": 7998,
+      "n_carreras": 6,
+      "accuracy_top1": 0.5956,
+      "accuracy_top3": 0.8919,
+      "log_loss": 1.0549,
+      "pct_ambiguos": 54.9
+    },
+    "Fuerzas de Seguridad y Defensa": {
+      "n_datos": 8000,
+      "n_carreras": 4,
+      "accuracy_top1": 0.5,
+      "accuracy_top3": 0.9169,
+      "log_loss": 1.1463,
+      "pct_ambiguos": 53.8
+    },
+    "Ingeniería y Tecnología": {
+      "n_datos": 8000,
+      "n_carreras": 8,
+      "accuracy_top1": 0.565,
+      "accuracy_top3": 0.8644,
+      "log_loss": 1.1816,
+      "pct_ambiguos": 67.8
+    }
+  }
+}

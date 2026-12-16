@@ -1,0 +1,371 @@
+2026-12-16 11:54:21,709 | INFO | ======================================================================
+2026-12-16 11:54:21,709 | INFO | FASE 1: Carga y validación del dataset
+2026-12-16 11:54:21,709 | INFO | ======================================================================
+2026-12-16 11:54:23,022 | INFO | ✅ Dataset cargado (dataset_vocacional_elite.csv): 31,992 filas × 825 columnas
+2026-12-16 11:54:23,026 | INFO |    Áreas únicas    : 8
+2026-12-16 11:54:23,028 | INFO |    Carreras únicas : 43
+2026-12-16 11:54:23,223 | INFO |    Valores nulos   : 0
+2026-12-16 11:54:23,230 | INFO | 
+   Balance de áreas:
+area_carrera
+Fuerzas de Seguridad y Defensa       4000
+Ciencias Sociales y Humanidades      4000
+Ciencias Económicas y Financieras    4000
+Ciencias Agrícolas                   4000
+Ingeniería y Tecnología              4000
+Artes y Diseño                       4000
+Ciencias de la Salud                 3996
+Ciencias Puras y Naturales           3996
+2026-12-16 11:54:23,231 | INFO | 
+======================================================================
+2026-12-16 11:54:23,231 | INFO | FASE 2: Preprocesamiento de features
+2026-12-16 11:54:23,231 | INFO | ======================================================================
+2026-12-16 11:54:25,125 | INFO | ✅ Encoding y limpieza completados. Features raw: 823
+2026-12-16 11:54:25,125 | INFO | 
+======================================================================
+2026-12-16 11:54:25,125 | INFO | FASE 3: Feature Engineering y selección conjunta de variables
+2026-12-16 11:54:25,125 | INFO | ======================================================================
+2026-12-16 11:54:38,941 | INFO | ✅ Feature engineering completado. Features usadas: 96 / 96
+2026-12-16 11:54:38,941 | INFO | 
+======================================================================
+2026-12-16 11:54:38,942 | INFO | FASE 4: Modelo de ÁREAS — Stacking Ensemble + Optuna
+2026-12-16 11:54:38,942 | INFO | ======================================================================
+2026-12-16 11:54:39,003 | INFO | Train: 25,593 | Test: 6,399 | Áreas: 8
+2026-12-16 11:54:39,007 | INFO |    [AREAS] Optimizando XGBoost con Optuna (45 trials)...
+2026-12-16 11:58:39,614 | INFO |    [AREAS] Mejores params XGB: {'n_estimators': 286, 'max_depth': 4, 'learning_rate': 0.06670051261664466, 'subsample': 0.8094705852214481, 'colsample_bytree': 0.6102697959172813, 'reg_lambda': 5.0015403490737445, 'reg_alpha': 1.0732776342176396, 'min_child_weight': 9}
+2026-12-16 11:58:39,616 | INFO |    [AREAS] Optimizando LightGBM con Optuna (45 trials)...
+2026-12-16 12:02:42,664 | INFO |    [AREAS] Mejores params LGBM: {'n_estimators': 291, 'max_depth': 4, 'learning_rate': 0.032224377636736724, 'num_leaves': 61, 'subsample': 0.9673007280580563, 'colsample_bytree': 0.881367854232948, 'reg_lambda': 2.9693073383354918, 'reg_alpha': 0.16978276899805222, 'min_child_samples': 23}
+2026-12-16 12:02:42,673 | INFO |    [AREAS] Fold 1/4...
+2026-12-16 12:02:58,595 | INFO |    [AREAS] Avance fold 1 (XGB val acc): 0.9241
+2026-12-16 12:02:58,595 | INFO |    [AREAS] Fold 2/4...
+2026-12-16 12:03:14,271 | INFO |    [AREAS] Avance fold 2 (XGB val acc): 0.9214
+2026-12-16 12:03:14,271 | INFO |    [AREAS] Fold 3/4...
+2026-12-16 12:03:30,108 | INFO |    [AREAS] Avance fold 3 (XGB val acc): 0.9308
+2026-12-16 12:03:30,108 | INFO |    [AREAS] Fold 4/4...
+2026-12-16 12:03:45,845 | INFO |    [AREAS] Avance fold 4 (XGB val acc): 0.9234
+2026-12-16 12:03:45,845 | INFO |    [AREAS] Entrenando modelos base sobre datos completos...
+2026-12-16 12:04:09,727 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 12:04:09,728 | INFO |   Accuracy    (Top-1)  : 0.9259 (92.59%)
+2026-12-16 12:04:09,728 | INFO |   Accuracy    (Top-3)  : 0.9956 (99.56%)
+2026-12-16 12:04:09,728 | INFO |   Log-Loss             : 0.2359
+2026-12-16 12:04:09,728 | INFO |   Perfiles ambiguos    : 14 (0.2%)
+2026-12-16 12:04:09,728 | INFO | ──────────────────────────────────────────────────
+2026-12-16 12:04:09,736 | INFO | 
+                                   precision    recall  f1-score   support
+
+                   Artes y Diseño       1.00      1.00      1.00       800
+               Ciencias Agrícolas       0.94      0.95      0.95       800
+Ciencias Económicas y Financieras       0.89      0.90      0.90       800
+       Ciencias Puras y Naturales       0.87      0.87      0.87       800
+  Ciencias Sociales y Humanidades       0.91      0.89      0.90       800
+             Ciencias de la Salud       0.90      0.92      0.91       799
+   Fuerzas de Seguridad y Defensa       0.93      0.91      0.92       800
+          Ingeniería y Tecnología       0.97      0.97      0.97       800
+
+                         accuracy                           0.93      6399
+                        macro avg       0.93      0.93      0.93      6399
+                     weighted avg       0.93      0.93      0.93      6399
+
+2026-12-16 12:04:09,736 | INFO | Calculando SHAP values para el modelo base XGBoost...
+2026-12-16 12:04:10,349 | INFO | Top 15 features más importantes (SHAP):
+2026-12-16 12:04:10,353 | INFO | 
+                                          feature  shap_importance
+ratio_disciplina_organizacion_vs_liderazgo_social         0.333206
+                                 perfil_humanista         0.313135
+                            liderazgo_social_skew         0.290650
+                             liderazgo_social_std         0.224327
+                diff_mecanico_vs_liderazgo_social         0.208626
+                                   ratio_stem_hum         0.188865
+                             inter_calculo_logica         0.186962
+                     disciplina_organizacion_mean         0.180170
+         diff_mecanico_vs_disciplina_organizacion         0.164527
+                diff_logica_abstracta_vs_mecanico         0.163248
+               ratio_logica_abstracta_vs_mecanico         0.157931
+                           inter_verbal_liderazgo         0.155048
+                           diff_verbal_vs_calculo         0.149301
+                          diff_verbal_vs_mecanico         0.146712
+        diff_logica_abstracta_vs_liderazgo_social         0.139389
+2026-12-16 12:04:11,238 | INFO |    Guardado modelos/shap_explainer_areas.pkl (1.86 MB)
+2026-12-16 12:04:11,535 | INFO | ✅ Modelo de ÁREAS guardado en ./modelos/
+2026-12-16 12:04:11,535 | INFO | 
+======================================================================
+2026-12-16 12:04:11,535 | INFO | FASE 5: Modelos de CARRERAS ESPECÍFICAS por área (jerárquico)
+2026-12-16 12:04:11,535 | INFO | ======================================================================
+2026-12-16 12:04:11,535 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 12:04:11,535 | INFO |   Área: Artes y Diseño
+2026-12-16 12:04:11,822 | INFO |   Datos: 4,000 | Carreras: 4
+2026-12-16 12:04:11,828 | INFO |   → Stacking Ensemble + Optuna (25 trials)
+2026-12-16 12:04:11,828 | INFO |    [Artes y Diseño] Optimizando XGBoost con Optuna (25 trials)...
+2026-12-16 12:05:45,566 | INFO |    [Artes y Diseño] Mejores params XGB: {'n_estimators': 166, 'max_depth': 4, 'learning_rate': 0.027025797897456644, 'subsample': 0.7975990992289793, 'colsample_bytree': 0.7554709158757928, 'reg_lambda': 2.2110149652242588, 'reg_alpha': 2.0804068974222267, 'min_child_weight': 5}
+2026-12-16 12:05:45,568 | INFO |    [Artes y Diseño] Optimizando LightGBM con Optuna (25 trials)...
+2026-12-16 12:06:27,648 | INFO |    [Artes y Diseño] Mejores params LGBM: {'n_estimators': 204, 'max_depth': 7, 'learning_rate': 0.025034952927851354, 'num_leaves': 42, 'subsample': 0.7021384536181958, 'colsample_bytree': 0.93630886254658, 'reg_lambda': 5.337074573625175, 'reg_alpha': 2.0502001162700925, 'min_child_samples': 28}
+2026-12-16 12:06:27,657 | INFO |    [Artes y Diseño] Fold 1/4...
+2026-12-16 12:06:32,154 | INFO |    [Artes y Diseño] Avance fold 1 (XGB val acc): 0.2512
+2026-12-16 12:06:32,154 | INFO |    [Artes y Diseño] Fold 2/4...
+2026-12-16 12:06:36,820 | INFO |    [Artes y Diseño] Avance fold 2 (XGB val acc): 0.2650
+2026-12-16 12:06:36,820 | INFO |    [Artes y Diseño] Fold 3/4...
+2026-12-16 12:06:41,442 | INFO |    [Artes y Diseño] Avance fold 3 (XGB val acc): 0.2587
+2026-12-16 12:06:41,442 | INFO |    [Artes y Diseño] Fold 4/4...
+2026-12-16 12:06:45,949 | INFO |    [Artes y Diseño] Avance fold 4 (XGB val acc): 0.2537
+2026-12-16 12:06:45,949 | INFO |    [Artes y Diseño] Entrenando modelos base sobre datos completos...
+2026-12-16 12:06:52,397 | INFO |   Accuracy Top-1: 0.2362 (23.62%) | Top-3: 0.7700 | LogLoss: 1.3938
+2026-12-16 12:06:52,397 | INFO |   Perfiles ambiguos: 800 (100.0%)
+2026-12-16 12:06:52,397 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 12:06:52,397 | INFO |   Área: Ciencias Agrícolas
+2026-12-16 12:06:52,618 | INFO |   Datos: 4,000 | Carreras: 2
+2026-12-16 12:06:52,626 | INFO |   → Stacking Ensemble + Optuna (25 trials)
+2026-12-16 12:06:52,626 | INFO |    [Ciencias Agrícolas] Optimizando XGBoost con Optuna (25 trials)...
+2026-12-16 12:07:16,731 | INFO |    [Ciencias Agrícolas] Mejores params XGB: {'n_estimators': 166, 'max_depth': 4, 'learning_rate': 0.027025797897456644, 'subsample': 0.7975990992289793, 'colsample_bytree': 0.7554709158757928, 'reg_lambda': 2.2110149652242588, 'reg_alpha': 2.0804068974222267, 'min_child_weight': 5}
+2026-12-16 12:07:16,732 | INFO |    [Ciencias Agrícolas] Optimizando LightGBM con Optuna (25 trials)...
+2026-12-16 12:07:28,651 | INFO |    [Ciencias Agrícolas] Mejores params LGBM: {'n_estimators': 204, 'max_depth': 7, 'learning_rate': 0.025034952927851354, 'num_leaves': 42, 'subsample': 0.7021384536181958, 'colsample_bytree': 0.93630886254658, 'reg_lambda': 5.337074573625175, 'reg_alpha': 2.0502001162700925, 'min_child_samples': 28}
+2026-12-16 12:07:28,651 | INFO |    [Ciencias Agrícolas] Fold 1/4...
+2026-12-16 12:07:29,909 | INFO |    [Ciencias Agrícolas] Avance fold 1 (XGB val acc): 0.5012
+2026-12-16 12:07:29,909 | INFO |    [Ciencias Agrícolas] Fold 2/4...
+2026-12-16 12:07:31,191 | INFO |    [Ciencias Agrícolas] Avance fold 2 (XGB val acc): 0.5288
+2026-12-16 12:07:31,191 | INFO |    [Ciencias Agrícolas] Fold 3/4...
+2026-12-16 12:07:32,447 | INFO |    [Ciencias Agrícolas] Avance fold 3 (XGB val acc): 0.5150
+2026-12-16 12:07:32,447 | INFO |    [Ciencias Agrícolas] Fold 4/4...
+2026-12-16 12:07:33,932 | INFO |    [Ciencias Agrícolas] Avance fold 4 (XGB val acc): 0.5062
+2026-12-16 12:07:33,932 | INFO |    [Ciencias Agrícolas] Entrenando modelos base sobre datos completos...
+2026-12-16 12:07:36,544 | INFO |   Accuracy Top-1: 0.4925 (49.25%) | Top-3: 0.4925 | LogLoss: 0.6937
+2026-12-16 12:07:36,544 | INFO |   Perfiles ambiguos: 0 (0.0%)
+2026-12-16 12:07:36,544 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 12:07:36,544 | INFO |   Área: Ciencias Económicas y Financieras
+2026-12-16 12:07:36,592 | INFO |   Datos: 4,000 | Carreras: 5
+2026-12-16 12:07:36,599 | INFO |   → Stacking Ensemble + Optuna (25 trials)
+2026-12-16 12:07:36,599 | INFO |    [Ciencias Económicas y Financieras] Optimizando XGBoost con Optuna (25 trials)...
+2026-12-16 12:09:46,134 | INFO |    [Ciencias Económicas y Financieras] Mejores params XGB: {'n_estimators': 166, 'max_depth': 4, 'learning_rate': 0.027025797897456644, 'subsample': 0.7975990992289793, 'colsample_bytree': 0.7554709158757928, 'reg_lambda': 2.2110149652242588, 'reg_alpha': 2.0804068974222267, 'min_child_weight': 5}
+2026-12-16 12:09:46,136 | INFO |    [Ciencias Económicas y Financieras] Optimizando LightGBM con Optuna (25 trials)...
+2026-12-16 12:11:26,933 | INFO |    [Ciencias Económicas y Financieras] Mejores params LGBM: {'n_estimators': 204, 'max_depth': 7, 'learning_rate': 0.025034952927851354, 'num_leaves': 42, 'subsample': 0.7021384536181958, 'colsample_bytree': 0.93630886254658, 'reg_lambda': 5.337074573625175, 'reg_alpha': 2.0502001162700925, 'min_child_samples': 28}
+2026-12-16 12:11:26,937 | INFO |    [Ciencias Económicas y Financieras] Fold 1/4...
+2026-12-16 12:11:33,587 | INFO |    [Ciencias Económicas y Financieras] Avance fold 1 (XGB val acc): 0.1913
+2026-12-16 12:11:33,588 | INFO |    [Ciencias Económicas y Financieras] Fold 2/4...
+2026-12-16 12:11:42,073 | INFO |    [Ciencias Económicas y Financieras] Avance fold 2 (XGB val acc): 0.1800
+2026-12-16 12:11:42,073 | INFO |    [Ciencias Económicas y Financieras] Fold 3/4...
+2026-12-16 12:11:49,468 | INFO |    [Ciencias Económicas y Financieras] Avance fold 3 (XGB val acc): 0.1850
+2026-12-16 12:11:49,468 | INFO |    [Ciencias Económicas y Financieras] Fold 4/4...
+2026-12-16 12:12:00,709 | INFO |    [Ciencias Económicas y Financieras] Avance fold 4 (XGB val acc): 0.1875
+2026-12-16 12:12:00,709 | INFO |    [Ciencias Económicas y Financieras] Entrenando modelos base sobre datos completos...
+2026-12-16 12:12:13,470 | INFO |   Accuracy Top-1: 0.2013 (20.12%) | Top-3: 0.5837 | LogLoss: 1.6235
+2026-12-16 12:12:13,470 | INFO |   Perfiles ambiguos: 800 (100.0%)
+2026-12-16 12:12:13,470 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 12:12:13,470 | INFO |   Área: Ciencias Puras y Naturales
+2026-12-16 12:12:13,830 | INFO |   Datos: 3,996 | Carreras: 6
+2026-12-16 12:12:13,846 | INFO |   → Stacking Ensemble + Optuna (25 trials)
+2026-12-16 12:12:13,846 | INFO |    [Ciencias Puras y Naturales] Optimizando XGBoost con Optuna (25 trials)...
+2026-12-16 12:14:51,474 | INFO |    [Ciencias Puras y Naturales] Mejores params XGB: {'n_estimators': 166, 'max_depth': 4, 'learning_rate': 0.027025797897456644, 'subsample': 0.7975990992289793, 'colsample_bytree': 0.7554709158757928, 'reg_lambda': 2.2110149652242588, 'reg_alpha': 2.0804068974222267, 'min_child_weight': 5}
+2026-12-16 12:14:51,474 | INFO |    [Ciencias Puras y Naturales] Optimizando LightGBM con Optuna (25 trials)...
+2026-12-16 12:16:06,063 | INFO |    [Ciencias Puras y Naturales] Mejores params LGBM: {'n_estimators': 204, 'max_depth': 7, 'learning_rate': 0.025034952927851354, 'num_leaves': 42, 'subsample': 0.7021384536181958, 'colsample_bytree': 0.93630886254658, 'reg_lambda': 5.337074573625175, 'reg_alpha': 2.0502001162700925, 'min_child_samples': 28}
+2026-12-16 12:16:06,067 | INFO |    [Ciencias Puras y Naturales] Fold 1/4...
+2026-12-16 12:16:14,130 | INFO |    [Ciencias Puras y Naturales] Avance fold 1 (XGB val acc): 0.1577
+2026-12-16 12:16:14,131 | INFO |    [Ciencias Puras y Naturales] Fold 2/4...
+2026-12-16 12:16:21,705 | INFO |    [Ciencias Puras y Naturales] Avance fold 2 (XGB val acc): 0.1539
+2026-12-16 12:16:21,705 | INFO |    [Ciencias Puras y Naturales] Fold 3/4...
+2026-12-16 12:16:29,256 | INFO |    [Ciencias Puras y Naturales] Avance fold 3 (XGB val acc): 0.1427
+2026-12-16 12:16:29,256 | INFO |    [Ciencias Puras y Naturales] Fold 4/4...
+2026-12-16 12:16:36,348 | INFO |    [Ciencias Puras y Naturales] Avance fold 4 (XGB val acc): 0.1690
+2026-12-16 12:16:36,348 | INFO |    [Ciencias Puras y Naturales] Entrenando modelos base sobre datos completos...
+2026-12-16 12:16:44,127 | INFO |   Accuracy Top-1: 0.1625 (16.25%) | Top-3: 0.4863 | LogLoss: 1.8048
+2026-12-16 12:16:44,127 | INFO |   Perfiles ambiguos: 800 (100.0%)
+2026-12-16 12:16:44,128 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 12:16:44,128 | INFO |   Área: Ciencias Sociales y Humanidades
+2026-12-16 12:16:44,452 | INFO |   Datos: 4,000 | Carreras: 8
+2026-12-16 12:16:44,457 | INFO |   → Stacking Ensemble + Optuna (25 trials)
+2026-12-16 12:16:44,457 | INFO |    [Ciencias Sociales y Humanidades] Optimizando XGBoost con Optuna (25 trials)...
+2026-12-16 12:20:47,377 | INFO |    [Ciencias Sociales y Humanidades] Mejores params XGB: {'n_estimators': 166, 'max_depth': 4, 'learning_rate': 0.027025797897456644, 'subsample': 0.7975990992289793, 'colsample_bytree': 0.7554709158757928, 'reg_lambda': 2.2110149652242588, 'reg_alpha': 2.0804068974222267, 'min_child_weight': 5}
+2026-12-16 12:20:47,379 | INFO |    [Ciencias Sociales y Humanidades] Optimizando LightGBM con Optuna (25 trials)...
+2026-12-16 12:23:20,865 | INFO |    [Ciencias Sociales y Humanidades] Mejores params LGBM: {'n_estimators': 204, 'max_depth': 7, 'learning_rate': 0.025034952927851354, 'num_leaves': 42, 'subsample': 0.7021384536181958, 'colsample_bytree': 0.93630886254658, 'reg_lambda': 5.337074573625175, 'reg_alpha': 2.0502001162700925, 'min_child_samples': 28}
+2026-12-16 12:23:20,869 | INFO |    [Ciencias Sociales y Humanidades] Fold 1/4...
+2026-12-16 12:23:34,262 | INFO |    [Ciencias Sociales y Humanidades] Avance fold 1 (XGB val acc): 0.1187
+2026-12-16 12:23:34,262 | INFO |    [Ciencias Sociales y Humanidades] Fold 2/4...
+2026-12-16 12:23:47,479 | INFO |    [Ciencias Sociales y Humanidades] Avance fold 2 (XGB val acc): 0.1025
+2026-12-16 12:23:47,479 | INFO |    [Ciencias Sociales y Humanidades] Fold 3/4...
+2026-12-16 12:24:01,081 | INFO |    [Ciencias Sociales y Humanidades] Avance fold 3 (XGB val acc): 0.1437
+2026-12-16 12:24:01,081 | INFO |    [Ciencias Sociales y Humanidades] Fold 4/4...
+2026-12-16 12:24:23,463 | INFO |    [Ciencias Sociales y Humanidades] Avance fold 4 (XGB val acc): 0.1138
+2026-12-16 12:24:23,463 | INFO |    [Ciencias Sociales y Humanidades] Entrenando modelos base sobre datos completos...
+2026-12-16 12:24:44,979 | INFO |   Accuracy Top-1: 0.1412 (14.12%) | Top-3: 0.3825 | LogLoss: 2.1056
+2026-12-16 12:24:44,981 | INFO |   Perfiles ambiguos: 800 (100.0%)
+2026-12-16 12:24:44,981 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 12:24:44,981 | INFO |   Área: Ciencias de la Salud
+2026-12-16 12:24:45,715 | INFO |   Datos: 3,996 | Carreras: 6
+2026-12-16 12:24:45,734 | INFO |   → Stacking Ensemble + Optuna (25 trials)
+2026-12-16 12:24:45,734 | INFO |    [Ciencias de la Salud] Optimizando XGBoost con Optuna (25 trials)...
+2026-12-16 12:28:46,486 | INFO |    [Ciencias de la Salud] Mejores params XGB: {'n_estimators': 166, 'max_depth': 4, 'learning_rate': 0.027025797897456644, 'subsample': 0.7975990992289793, 'colsample_bytree': 0.7554709158757928, 'reg_lambda': 2.2110149652242588, 'reg_alpha': 2.0804068974222267, 'min_child_weight': 5}
+2026-12-16 12:28:46,488 | INFO |    [Ciencias de la Salud] Optimizando LightGBM con Optuna (25 trials)...
+2026-12-16 12:29:55,326 | INFO |    [Ciencias de la Salud] Mejores params LGBM: {'n_estimators': 181, 'max_depth': 6, 'learning_rate': 0.025276089047214644, 'num_leaves': 53, 'subsample': 0.7000730055051356, 'colsample_bytree': 0.7727465922931803, 'reg_lambda': 5.4897944838649, 'reg_alpha': 2.121266436633172, 'min_child_samples': 30}
+2026-12-16 12:29:55,328 | INFO |    [Ciencias de la Salud] Fold 1/4...
+2026-12-16 12:30:02,371 | INFO |    [Ciencias de la Salud] Avance fold 1 (XGB val acc): 0.1827
+2026-12-16 12:30:02,371 | INFO |    [Ciencias de la Salud] Fold 2/4...
+2026-12-16 12:30:11,625 | INFO |    [Ciencias de la Salud] Avance fold 2 (XGB val acc): 0.1715
+2026-12-16 12:30:11,625 | INFO |    [Ciencias de la Salud] Fold 3/4...
+2026-12-16 12:30:19,173 | INFO |    [Ciencias de la Salud] Avance fold 3 (XGB val acc): 0.1677
+2026-12-16 12:30:19,173 | INFO |    [Ciencias de la Salud] Fold 4/4...
+2026-12-16 12:30:26,643 | INFO |    [Ciencias de la Salud] Avance fold 4 (XGB val acc): 0.1564
+2026-12-16 12:30:26,644 | INFO |    [Ciencias de la Salud] Entrenando modelos base sobre datos completos...
+2026-12-16 12:30:37,106 | INFO |   Accuracy Top-1: 0.1675 (16.75%) | Top-3: 0.5038 | LogLoss: 1.8034
+2026-12-16 12:30:37,106 | INFO |   Perfiles ambiguos: 800 (100.0%)
+2026-12-16 12:30:37,106 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 12:30:37,115 | INFO |   Área: Fuerzas de Seguridad y Defensa
+2026-12-16 12:30:37,434 | INFO |   Datos: 4,000 | Carreras: 4
+2026-12-16 12:30:37,440 | INFO |   → Stacking Ensemble + Optuna (25 trials)
+2026-12-16 12:30:37,440 | INFO |    [Fuerzas de Seguridad y Defensa] Optimizando XGBoost con Optuna (25 trials)...
+2026-12-16 12:32:24,073 | INFO |    [Fuerzas de Seguridad y Defensa] Mejores params XGB: {'n_estimators': 166, 'max_depth': 4, 'learning_rate': 0.027025797897456644, 'subsample': 0.7975990992289793, 'colsample_bytree': 0.7554709158757928, 'reg_lambda': 2.2110149652242588, 'reg_alpha': 2.0804068974222267, 'min_child_weight': 5}
+2026-12-16 12:32:24,075 | INFO |    [Fuerzas de Seguridad y Defensa] Optimizando LightGBM con Optuna (25 trials)...
+2026-12-16 12:33:12,998 | INFO |    [Fuerzas de Seguridad y Defensa] Mejores params LGBM: {'n_estimators': 255, 'max_depth': 4, 'learning_rate': 0.025426192168656273, 'num_leaves': 34, 'subsample': 0.8099616509272676, 'colsample_bytree': 0.9990608252530588, 'reg_lambda': 5.980647080908234, 'reg_alpha': 2.2775381438772597, 'min_child_samples': 30}
+2026-12-16 12:33:13,001 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 1/4...
+2026-12-16 12:33:17,768 | INFO |    [Fuerzas de Seguridad y Defensa] Avance fold 1 (XGB val acc): 0.2525
+2026-12-16 12:33:17,769 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 2/4...
+2026-12-16 12:33:22,577 | INFO |    [Fuerzas de Seguridad y Defensa] Avance fold 2 (XGB val acc): 0.2338
+2026-12-16 12:33:22,577 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 3/4...
+2026-12-16 12:33:27,879 | INFO |    [Fuerzas de Seguridad y Defensa] Avance fold 3 (XGB val acc): 0.2587
+2026-12-16 12:33:27,881 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 4/4...
+2026-12-16 12:33:32,602 | INFO |    [Fuerzas de Seguridad y Defensa] Avance fold 4 (XGB val acc): 0.2425
+2026-12-16 12:33:32,602 | INFO |    [Fuerzas de Seguridad y Defensa] Entrenando modelos base sobre datos completos...
+2026-12-16 12:33:40,089 | INFO |   Accuracy Top-1: 0.2562 (25.62%) | Top-3: 0.7425 | LogLoss: 1.3904
+2026-12-16 12:33:40,089 | INFO |   Perfiles ambiguos: 800 (100.0%)
+2026-12-16 12:33:40,089 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 12:33:40,089 | INFO |   Área: Ingeniería y Tecnología
+2026-12-16 12:33:40,422 | INFO |   Datos: 4,000 | Carreras: 8
+2026-12-16 12:33:40,429 | INFO |   → Stacking Ensemble + Optuna (25 trials)
+2026-12-16 12:33:40,429 | INFO |    [Ingeniería y Tecnología] Optimizando XGBoost con Optuna (25 trials)...
+2026-12-16 12:36:22,211 | INFO |    [Ingeniería y Tecnología] Mejores params XGB: {'n_estimators': 166, 'max_depth': 4, 'learning_rate': 0.027025797897456644, 'subsample': 0.7975990992289793, 'colsample_bytree': 0.7554709158757928, 'reg_lambda': 2.2110149652242588, 'reg_alpha': 2.0804068974222267, 'min_child_weight': 5}
+2026-12-16 12:36:22,213 | INFO |    [Ingeniería y Tecnología] Optimizando LightGBM con Optuna (25 trials)...
+2026-12-16 12:37:33,347 | INFO |    [Ingeniería y Tecnología] Mejores params LGBM: {'n_estimators': 204, 'max_depth': 7, 'learning_rate': 0.025034952927851354, 'num_leaves': 42, 'subsample': 0.7021384536181958, 'colsample_bytree': 0.93630886254658, 'reg_lambda': 5.337074573625175, 'reg_alpha': 2.0502001162700925, 'min_child_samples': 28}
+2026-12-16 12:37:33,349 | INFO |    [Ingeniería y Tecnología] Fold 1/4...
+2026-12-16 12:37:42,254 | INFO |    [Ingeniería y Tecnología] Avance fold 1 (XGB val acc): 0.2362
+2026-12-16 12:37:42,254 | INFO |    [Ingeniería y Tecnología] Fold 2/4...
+2026-12-16 12:37:51,138 | INFO |    [Ingeniería y Tecnología] Avance fold 2 (XGB val acc): 0.2575
+2026-12-16 12:37:51,138 | INFO |    [Ingeniería y Tecnología] Fold 3/4...
+2026-12-16 12:38:00,168 | INFO |    [Ingeniería y Tecnología] Avance fold 3 (XGB val acc): 0.2400
+2026-12-16 12:38:00,168 | INFO |    [Ingeniería y Tecnología] Fold 4/4...
+2026-12-16 12:38:09,054 | INFO |    [Ingeniería y Tecnología] Avance fold 4 (XGB val acc): 0.2600
+2026-12-16 12:38:09,054 | INFO |    [Ingeniería y Tecnología] Entrenando modelos base sobre datos completos...
+2026-12-16 12:38:21,325 | INFO |   Accuracy Top-1: 0.2687 (26.88%) | Top-3: 0.5125 | LogLoss: 1.7156
+2026-12-16 12:38:21,325 | INFO |   Perfiles ambiguos: 702 (87.8%)
+2026-12-16 12:38:22,995 | INFO | 
+✅ Modelos de CARRERAS guardados en ./modelos/ (17.55 MB)
+2026-12-16 12:38:22,995 | INFO | 
+======================================================================
+2026-12-16 12:38:22,995 | INFO | FASE 6: Reporte final y peso de modelos
+2026-12-16 12:38:22,995 | INFO | ======================================================================
+2026-12-16 12:38:22,995 | INFO |    Archivo: modelos/meta_modelo_areas.pkl          ->   0.00 MB [OK]
+2026-12-16 12:38:22,995 | INFO |    Archivo: modelos/bases_areas.pkl                ->   2.94 MB [OK]
+2026-12-16 12:38:22,995 | INFO |    Archivo: modelos/scaler_meta_areas.pkl          ->   0.00 MB [OK]
+2026-12-16 12:38:22,995 | INFO |    Archivo: modelos/encoder_areas.pkl              ->   0.00 MB [OK]
+2026-12-16 12:38:22,995 | INFO |    Archivo: modelos/encoders_features.pkl          ->   0.00 MB [OK]
+2026-12-16 12:38:22,995 | INFO |    Archivo: modelos/features_seleccionadas.pkl     ->   0.00 MB [OK]
+2026-12-16 12:38:22,995 | INFO |    Archivo: modelos/modelos_carrera_por_area.pkl   ->  17.55 MB [OK]
+2026-12-16 12:38:22,995 | INFO |    Archivo: modelos/shap_explainer_areas.pkl       ->   1.86 MB [OK]
+2026-12-16 12:38:22,995 | INFO |    PESO TOTAL EN ./modelos/                ->  22.35 MB
+2026-12-16 12:38:22,995 | INFO |    ARCHIVO MÁS PESADO                      ->  17.55 MB (límite objetivo: 50 MB)
+2026-12-16 12:38:23,010 | INFO | 
+{
+  "fecha_entrenamiento": "2026-12-16T12:38:22.995644",
+  "dataset_filas": 31992,
+  "n_areas": 8,
+  "features_engineered": 96,
+  "limite_objetivo_por_archivo_mb": 50.0,
+  "peso_total_modelos_mb": 22.35,
+  "archivo_mas_pesado_mb": 17.55,
+  "pesos_archivos_mb": {
+    "modelos/meta_modelo_areas.pkl": 0.0,
+    "modelos/bases_areas.pkl": 2.94,
+    "modelos/scaler_meta_areas.pkl": 0.0,
+    "modelos/encoder_areas.pkl": 0.0,
+    "modelos/encoders_features.pkl": 0.0,
+    "modelos/features_seleccionadas.pkl": 0.0,
+    "modelos/modelos_carrera_por_area.pkl": 17.55,
+    "modelos/shap_explainer_areas.pkl": 1.86
+  },
+  "modelo_areas": {
+    "accuracy_top1": 0.9259,
+    "accuracy_top3": 0.9956,
+    "log_loss": 0.2359,
+    "pct_ambiguos": 0.2
+  },
+  "modelos_carreras": {
+    "Artes y Diseño": {
+      "n_datos": 4000,
+      "n_carreras": 4,
+      "accuracy_top1": 0.2362,
+      "accuracy_top3": 0.77,
+      "log_loss": 1.3938,
+      "pct_ambiguos": 100.0
+    },
+    "Ciencias Agrícolas": {
+      "n_datos": 4000,
+      "n_carreras": 2,
+      "accuracy_top1": 0.4925,
+      "accuracy_top3": 0.4925,
+      "log_loss": 0.6937,
+      "pct_ambiguos": 0.0
+    },
+    "Ciencias Económicas y Financieras": {
+      "n_datos": 4000,
+      "n_carreras": 5,
+      "accuracy_top1": 0.2013,
+      "accuracy_top3": 0.5837,
+      "log_loss": 1.6235,
+      "pct_ambiguos": 100.0
+    },
+    "Ciencias Puras y Naturales": {
+      "n_datos": 3996,
+      "n_carreras": 6,
+      "accuracy_top1": 0.1625,
+      "accuracy_top3": 0.4863,
+      "log_loss": 1.8048,
+      "pct_ambiguos": 100.0
+    },
+    "Ciencias Sociales y Humanidades": {
+      "n_datos": 4000,
+      "n_carreras": 8,
+      "accuracy_top1": 0.1412,
+      "accuracy_top3": 0.3825,
+      "log_loss": 2.1056,
+      "pct_ambiguos": 100.0
+    },
+    "Ciencias de la Salud": {
+      "n_datos": 3996,
+      "n_carreras": 6,
+      "accuracy_top1": 0.1675,
+      "accuracy_top3": 0.5038,
+      "log_loss": 1.8034,
+      "pct_ambiguos": 100.0
+    },
+    "Fuerzas de Seguridad y Defensa": {
+      "n_datos": 4000,
+      "n_carreras": 4,
+      "accuracy_top1": 0.2562,
+      "accuracy_top3": 0.7425,
+      "log_loss": 1.3904,
+      "pct_ambiguos": 100.0
+    },
+    "Ingeniería y Tecnología": {
+      "n_datos": 4000,
+      "n_carreras": 8,
+      "accuracy_top1": 0.2687,
+      "accuracy_top3": 0.5125,
+      "log_loss": 1.7156,
+      "pct_ambiguos": 87.8
+    }
+  }
+}
+2026-12-16 12:38:23,010 | INFO | 
+╔══════════════════════════════════════════════════════════════════╗
+2026-12-16 12:38:23,012 | INFO | ║                🎓 ENTRENAMIENTO COMPLETADO CON ÉXITO              ║
+2026-12-16 12:38:23,012 | INFO | ║  Accuracy áreas  : 0.9259 (92.59%)                               ║
+2026-12-16 12:38:23,012 | INFO | ║  Top-3 áreas    : 0.9956 (99.56%)                                ║
+2026-12-16 12:38:23,012 | INFO | ║  Peso total      : 22.35 MB (máx: 17.55 MB)                      ║
+2026-12-16 12:38:23,012 | INFO | ║  Artefactos en   : ./modelos/                                    ║
+2026-12-16 12:38:23,012 | INFO | ║  Log guardado en : logs/entrenamiento_20261216_115421.log        ║
+2026-12-16 12:38:23,012 | INFO | ╚══════════════════════════════════════════════════════════════════╝

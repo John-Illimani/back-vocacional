@@ -1,0 +1,182 @@
+2026-04-21 12:34:55,153 | INFO | ======================================================================
+2026-04-21 12:34:55,153 | INFO | FASE 1: Carga y validación del dataset
+2026-04-21 12:34:55,153 | INFO | ======================================================================
+2026-04-21 12:34:57,508 | INFO | ✅ Dataset cargado: 31,992 filas × 825 columnas
+2026-04-21 12:34:57,543 | INFO |    Áreas únicas    : 8
+2026-04-21 12:34:57,546 | INFO |    Carreras únicas : 43
+2026-04-21 12:34:57,902 | INFO |    Valores nulos   : 0
+2026-04-21 12:34:57,907 | INFO | 
+   Balance de áreas:
+area_carrera
+Fuerzas de Seguridad y Defensa       4000
+Ciencias Sociales y Humanidades      4000
+Ciencias Económicas y Financieras    4000
+Ciencias Agrícolas                   4000
+Ingeniería y Tecnología              4000
+Artes y Diseño                       4000
+Ciencias de la Salud                 3996
+Ciencias Puras y Naturales           3996
+2026-04-21 12:34:57,910 | INFO | 
+======================================================================
+2026-04-21 12:34:57,911 | INFO | FASE 2: Preprocesamiento de features
+2026-04-21 12:34:57,911 | INFO | ======================================================================
+2026-04-21 12:35:01,136 | INFO | ✅ Encoding y limpieza completados. Features raw: 823
+2026-04-21 12:35:01,140 | INFO | 
+======================================================================
+2026-04-21 12:35:01,140 | INFO | FASE 3: Feature Engineering avanzado
+2026-04-21 12:35:01,140 | INFO | ======================================================================
+2026-04-21 12:35:02,979 | INFO | ✅ Feature engineering completado. Total features: 81
+2026-04-21 12:35:02,979 | INFO | 
+======================================================================
+2026-04-21 12:35:02,979 | INFO | FASE 4: Modelo de ÁREAS — Stacking Ensemble + Optuna
+2026-04-21 12:35:02,979 | INFO | ======================================================================
+2026-04-21 12:35:03,053 | INFO | Train: 25,593 | Test: 6,399 | Áreas: 8
+2026-04-21 12:35:03,053 | INFO |    [AREAS] Optimizando XGBoost con Optuna (50 trials)...
+2026-04-21 12:40:16,899 | INFO |    [AREAS] Mejores params XGB: {'n_estimators': 382, 'max_depth': 11, 'learning_rate': 0.031674063118237505, 'subsample': 0.8056937753654446, 'colsample_bytree': 0.7962072844310213, 'reg_lambda': 0.7090268572399898, 'reg_alpha': 1.2150897038028767, 'min_child_weight': 2}
+2026-04-21 12:40:16,911 | INFO |    [AREAS] Optimizando LightGBM con Optuna (50 trials)...
+2026-04-21 12:45:30,795 | INFO |    [AREAS] Mejores params LGBM: {'n_estimators': 439, 'max_depth': 12, 'learning_rate': 0.024520114718375053, 'num_leaves': 45, 'subsample': 0.6180909155642152, 'colsample_bytree': 0.6626651653816322, 'reg_lambda': 2.249047803602669, 'reg_alpha': 0.5426980635477918, 'min_child_samples': 43}
+2026-04-21 12:45:30,847 | INFO |    [AREAS] Fold 1/5...
+2026-04-21 12:47:52,488 | INFO |    [AREAS] Fold 2/5...
+2026-04-21 12:50:20,379 | INFO |    [AREAS] Fold 3/5...
+2026-04-21 12:52:47,690 | INFO |    [AREAS] Fold 4/5...
+2026-04-21 12:55:09,586 | INFO |    [AREAS] Fold 5/5...
+2026-04-21 12:57:33,789 | INFO |    [AREAS] Entrenando modelos base sobre datos completos...
+2026-04-21 13:00:19,670 | INFO | 
+──────────────────────────────────────────────────
+2026-04-21 13:00:19,670 | INFO |   Accuracy    (Top-1) : 0.9248
+2026-04-21 13:00:19,670 | INFO |   Accuracy    (Top-3) : 0.9948
+2026-04-21 13:00:19,670 | INFO |   Log-Loss            : 0.2393
+2026-04-21 13:00:19,675 | INFO |   Perfiles ambiguos   : 18 (0.3%)
+2026-04-21 13:00:19,675 | INFO | ──────────────────────────────────────────────────
+2026-04-21 13:00:19,699 | INFO | 
+                                   precision    recall  f1-score   support
+
+                   Artes y Diseño       1.00      0.99      0.99       800
+               Ciencias Agrícolas       0.94      0.94      0.94       800
+Ciencias Económicas y Financieras       0.89      0.91      0.90       800
+       Ciencias Puras y Naturales       0.86      0.86      0.86       800
+  Ciencias Sociales y Humanidades       0.91      0.90      0.91       800
+             Ciencias de la Salud       0.90      0.92      0.91       799
+   Fuerzas de Seguridad y Defensa       0.92      0.91      0.91       800
+          Ingeniería y Tecnología       0.97      0.97      0.97       800
+
+                         accuracy                           0.92      6399
+                        macro avg       0.92      0.92      0.92      6399
+                     weighted avg       0.92      0.92      0.92      6399
+
+2026-04-21 13:00:19,701 | INFO | Calculando SHAP values para el mejor modelo base (XGBoost)...
+2026-04-21 13:00:34,909 | WARNING | ⚠️  SHAP no disponible: Per-column arrays must each be 1-dimensional
+2026-04-21 13:00:35,707 | INFO | ✅ Modelo de ÁREAS guardado en ./modelos/
+2026-04-21 13:00:35,707 | INFO | 
+======================================================================
+2026-04-21 13:00:35,707 | INFO | FASE 5: Modelos de CARRERAS ESPECÍFICAS por área (jerárquico)
+2026-04-21 13:00:35,707 | INFO | ======================================================================
+2026-04-21 13:00:35,730 | INFO | 
+──────────────────────────────────────────────────
+2026-04-21 13:00:35,731 | INFO |   Área: Artes y Diseño
+2026-04-21 13:00:37,042 | INFO |   Datos: 4,000 | Carreras: 4
+2026-04-21 13:00:37,062 | INFO |   → Stacking Ensemble con Optuna
+2026-04-21 13:00:37,065 | INFO |    [Artes y Diseño] Fold 1/5...
+2026-04-21 13:01:19,554 | INFO |    [Artes y Diseño] Fold 2/5...
+2026-04-21 13:02:06,828 | INFO |    [Artes y Diseño] Fold 3/5...
+2026-04-21 13:02:47,590 | INFO |    [Artes y Diseño] Fold 4/5...
+2026-04-21 13:03:27,829 | INFO |    [Artes y Diseño] Fold 5/5...
+2026-04-21 13:04:08,874 | INFO |    [Artes y Diseño] Entrenando modelos base sobre datos completos...
+2026-04-21 13:04:53,472 | INFO | 
+──────────────────────────────────────────────────
+2026-04-21 13:04:53,472 | INFO |   Área: Ciencias Agrícolas
+2026-04-21 13:04:53,992 | INFO |   Datos: 4,000 | Carreras: 2
+2026-04-21 13:04:54,000 | INFO |   → XGBoost simple (datos insuficientes para ensemble)
+2026-04-21 13:05:00,240 | INFO | 
+──────────────────────────────────────────────────
+2026-04-21 13:05:00,240 | INFO |   Área: Ciencias Económicas y Financieras
+2026-04-21 13:05:00,322 | INFO |   Datos: 4,000 | Carreras: 5
+2026-04-21 13:05:00,330 | INFO |   → Stacking Ensemble con Optuna
+2026-04-21 13:05:00,333 | INFO |    [Ciencias Económicas y Financieras] Fold 1/5...
+2026-04-21 13:05:49,722 | INFO |    [Ciencias Económicas y Financieras] Fold 2/5...
+2026-04-21 13:06:42,172 | INFO |    [Ciencias Económicas y Financieras] Fold 3/5...
+2026-04-21 13:07:33,215 | INFO |    [Ciencias Económicas y Financieras] Fold 4/5...
+2026-04-21 13:08:24,670 | INFO |    [Ciencias Económicas y Financieras] Fold 5/5...
+2026-04-21 13:09:14,669 | INFO |    [Ciencias Económicas y Financieras] Entrenando modelos base sobre datos completos...
+2026-04-21 13:10:08,544 | INFO | 
+──────────────────────────────────────────────────
+2026-04-21 13:10:08,544 | INFO |   Área: Ciencias Puras y Naturales
+2026-04-21 13:10:08,810 | INFO |   Datos: 3,996 | Carreras: 6
+2026-04-21 13:10:08,843 | INFO |   → Stacking Ensemble con Optuna
+2026-04-21 13:10:08,847 | INFO |    [Ciencias Puras y Naturales] Fold 1/5...
+2026-04-21 13:11:10,403 | INFO |    [Ciencias Puras y Naturales] Fold 2/5...
+2026-04-21 13:12:13,500 | INFO |    [Ciencias Puras y Naturales] Fold 3/5...
+2026-04-21 13:13:14,727 | INFO |    [Ciencias Puras y Naturales] Fold 4/5...
+2026-04-21 13:14:16,544 | INFO |    [Ciencias Puras y Naturales] Fold 5/5...
+2026-04-21 13:15:17,569 | INFO |    [Ciencias Puras y Naturales] Entrenando modelos base sobre datos completos...
+2026-04-21 13:16:27,245 | INFO | 
+──────────────────────────────────────────────────
+2026-04-21 13:16:27,247 | INFO |   Área: Ciencias Sociales y Humanidades
+2026-04-21 13:16:28,025 | INFO |   Datos: 4,000 | Carreras: 8
+2026-04-21 13:16:28,041 | INFO |   → Stacking Ensemble con Optuna
+2026-04-21 13:16:28,048 | INFO |    [Ciencias Sociales y Humanidades] Fold 1/5...
+2026-04-21 13:18:07,515 | INFO |    [Ciencias Sociales y Humanidades] Fold 2/5...
+2026-04-21 13:19:35,926 | INFO |    [Ciencias Sociales y Humanidades] Fold 3/5...
+2026-04-21 13:21:08,203 | INFO |    [Ciencias Sociales y Humanidades] Fold 4/5...
+2026-04-21 13:22:46,553 | INFO |    [Ciencias Sociales y Humanidades] Fold 5/5...
+2026-04-21 13:24:18,873 | INFO |    [Ciencias Sociales y Humanidades] Entrenando modelos base sobre datos completos...
+2026-04-21 13:25:50,541 | INFO | 
+──────────────────────────────────────────────────
+2026-04-21 13:25:50,541 | INFO |   Área: Ciencias de la Salud
+2026-04-21 13:25:51,249 | INFO |   Datos: 3,996 | Carreras: 6
+2026-04-21 13:25:51,271 | INFO |   → Stacking Ensemble con Optuna
+2026-04-21 13:25:51,279 | INFO |    [Ciencias de la Salud] Fold 1/5...
+2026-04-21 13:27:02,226 | INFO |    [Ciencias de la Salud] Fold 2/5...
+2026-04-21 13:28:12,558 | INFO |    [Ciencias de la Salud] Fold 3/5...
+2026-04-21 13:29:20,410 | INFO |    [Ciencias de la Salud] Fold 4/5...
+2026-04-21 13:30:24,979 | INFO |    [Ciencias de la Salud] Fold 5/5...
+2026-04-21 13:31:32,374 | INFO |    [Ciencias de la Salud] Entrenando modelos base sobre datos completos...
+2026-04-21 13:32:23,524 | INFO | 
+──────────────────────────────────────────────────
+2026-04-21 13:32:23,525 | INFO |   Área: Fuerzas de Seguridad y Defensa
+2026-04-21 13:32:24,077 | INFO |   Datos: 4,000 | Carreras: 4
+2026-04-21 13:32:24,091 | INFO |   → Stacking Ensemble con Optuna
+2026-04-21 13:32:24,101 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 1/5...
+2026-04-21 13:32:54,222 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 2/5...
+2026-04-21 13:33:24,116 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 3/5...
+2026-04-21 13:33:54,761 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 4/5...
+2026-04-21 13:34:23,921 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 5/5...
+2026-04-21 13:34:54,092 | INFO |    [Fuerzas de Seguridad y Defensa] Entrenando modelos base sobre datos completos...
+2026-04-21 13:35:26,097 | INFO | 
+──────────────────────────────────────────────────
+2026-04-21 13:35:26,097 | INFO |   Área: Ingeniería y Tecnología
+2026-04-21 13:35:26,354 | INFO |   Datos: 4,000 | Carreras: 8
+2026-04-21 13:35:26,362 | INFO |   → Stacking Ensemble con Optuna
+2026-04-21 13:35:26,364 | INFO |    [Ingeniería y Tecnología] Fold 1/5...
+2026-04-21 13:36:26,190 | INFO |    [Ingeniería y Tecnología] Fold 2/5...
+2026-04-21 13:37:26,633 | INFO |    [Ingeniería y Tecnología] Fold 3/5...
+2026-04-21 13:38:27,656 | INFO |    [Ingeniería y Tecnología] Fold 4/5...
+2026-04-21 13:39:26,584 | INFO |    [Ingeniería y Tecnología] Fold 5/5...
+2026-04-21 13:40:25,464 | INFO |    [Ingeniería y Tecnología] Entrenando modelos base sobre datos completos...
+2026-04-21 13:41:29,316 | INFO | 
+✅ Modelos de CARRERAS guardados en ./modelos/
+2026-04-21 13:41:29,316 | INFO | 
+======================================================================
+2026-04-21 13:41:29,317 | INFO | FASE 6: Reporte final
+2026-04-21 13:41:29,317 | INFO | ======================================================================
+2026-04-21 13:41:29,324 | INFO | {
+  "fecha_entrenamiento": "2026-04-21T13:41:29.317933",
+  "dataset_filas": 31992,
+  "n_areas": 8,
+  "features_engineered": 81,
+  "modelo_areas": {
+    "accuracy_top1": 0.9248,
+    "accuracy_top3": 0.9948,
+    "log_loss": 0.2393,
+    "pct_ambiguos": 0.3
+  },
+  "modelos_carreras": {}
+}
+2026-04-21 13:41:29,324 | INFO | 
+╔══════════════════════════════════════════════════════════════════╗
+2026-04-21 13:41:29,325 | INFO | ║                🎓 ENTRENAMIENTO COMPLETADO CON ÉXITO              ║
+2026-04-21 13:41:29,325 | INFO | ║  Accuracy áreas  : 0.9248                                        ║
+2026-04-21 13:41:29,325 | INFO | ║  Top-3 áreas    : 0.9948                                         ║
+2026-04-21 13:41:29,325 | INFO | ║  Artefactos en  : ./modelos/                                     ║
+2026-04-21 13:41:29,326 | INFO | ║  Log guardado en: logs/entrenamiento_20260421_123455.log         ║
+2026-04-21 13:41:29,326 | INFO | ╚══════════════════════════════════════════════════════════════════╝

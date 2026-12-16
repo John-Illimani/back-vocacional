@@ -1,0 +1,325 @@
+2026-12-16 11:02:58,076 | INFO | ======================================================================
+2026-12-16 11:02:58,076 | INFO | FASE 1: Carga y validación del dataset
+2026-12-16 11:02:58,076 | INFO | ======================================================================
+2026-12-16 11:02:59,601 | INFO | ✅ Dataset cargado: 31,992 filas × 825 columnas
+2026-12-16 11:02:59,613 | INFO |    Áreas únicas    : 8
+2026-12-16 11:02:59,615 | INFO |    Carreras únicas : 43
+2026-12-16 11:02:59,832 | INFO |    Valores nulos   : 0
+2026-12-16 11:02:59,839 | INFO | 
+   Balance de áreas:
+area_carrera
+Fuerzas de Seguridad y Defensa       4000
+Ciencias Sociales y Humanidades      4000
+Ciencias Económicas y Financieras    4000
+Ciencias Agrícolas                   4000
+Ingeniería y Tecnología              4000
+Artes y Diseño                       4000
+Ciencias de la Salud                 3996
+Ciencias Puras y Naturales           3996
+2026-12-16 11:02:59,840 | INFO | 
+======================================================================
+2026-12-16 11:02:59,840 | INFO | FASE 2: Preprocesamiento de features
+2026-12-16 11:02:59,840 | INFO | ======================================================================
+2026-12-16 11:03:01,951 | INFO | ✅ Encoding y limpieza completados. Features raw: 823
+2026-12-16 11:03:01,951 | INFO | 
+======================================================================
+2026-12-16 11:03:01,951 | INFO | FASE 3: Feature Engineering y selección de variables
+2026-12-16 11:03:01,951 | INFO | ======================================================================
+2026-12-16 11:03:05,300 | INFO | ✅ Feature engineering completado. Features usadas: 70 / 84
+2026-12-16 11:03:05,300 | INFO | 
+======================================================================
+2026-12-16 11:03:05,300 | INFO | FASE 4: Modelo de ÁREAS — Stacking Ensemble + Optuna
+2026-12-16 11:03:05,300 | INFO | ======================================================================
+2026-12-16 11:03:05,373 | INFO | Train: 25,593 | Test: 6,399 | Áreas: 8
+2026-12-16 11:03:05,373 | INFO |    [AREAS] Optimizando XGBoost con Optuna (40 trials)...
+2026-12-16 11:07:04,424 | INFO |    [AREAS] Mejores params XGB: {'n_estimators': 218, 'max_depth': 3, 'learning_rate': 0.08979658132390152, 'subsample': 0.7179112127438161, 'colsample_bytree': 0.6419592404274854, 'reg_lambda': 5.249647276582143, 'reg_alpha': 0.7428221931550931, 'min_child_weight': 11}
+2026-12-16 11:07:04,424 | INFO |    [AREAS] Optimizando LightGBM con Optuna (40 trials)...
+2026-12-16 11:09:30,147 | INFO |    [AREAS] Mejores params LGBM: {'n_estimators': 219, 'max_depth': 3, 'learning_rate': 0.045321366083632915, 'num_leaves': 26, 'subsample': 0.8347373386720126, 'colsample_bytree': 0.7662677862607135, 'reg_lambda': 2.6540125391204468, 'reg_alpha': 2.1693878629890464, 'min_child_samples': 12}
+2026-12-16 11:09:30,157 | INFO |    [AREAS] Fold 1/4...
+2026-12-16 11:09:37,424 | INFO |    [AREAS] Avance fold 1 (XGB val acc): 0.9212
+2026-12-16 11:09:37,424 | INFO |    [AREAS] Fold 2/4...
+2026-12-16 11:09:44,680 | INFO |    [AREAS] Avance fold 2 (XGB val acc): 0.9190
+2026-12-16 11:09:44,680 | INFO |    [AREAS] Fold 3/4...
+2026-12-16 11:09:51,698 | INFO |    [AREAS] Avance fold 3 (XGB val acc): 0.9278
+2026-12-16 11:09:51,698 | INFO |    [AREAS] Fold 4/4...
+2026-12-16 11:09:58,837 | INFO |    [AREAS] Avance fold 4 (XGB val acc): 0.9219
+2026-12-16 11:09:58,837 | INFO |    [AREAS] Entrenando modelos base sobre datos completos...
+2026-12-16 11:10:13,680 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 11:10:13,682 | INFO |   Accuracy    (Top-1)  : 0.9231 (92.31%)
+2026-12-16 11:10:13,682 | INFO |   Accuracy    (Top-3)  : 0.9961 (99.61%)
+2026-12-16 11:10:13,682 | INFO |   Log-Loss             : 0.2450
+2026-12-16 11:10:13,682 | INFO |   Perfiles ambiguos    : 16 (0.3%)
+2026-12-16 11:10:13,682 | INFO | ──────────────────────────────────────────────────
+2026-12-16 11:10:13,687 | INFO | 
+                                   precision    recall  f1-score   support
+
+                   Artes y Diseño       0.99      0.99      0.99       800
+               Ciencias Agrícolas       0.95      0.95      0.95       800
+Ciencias Económicas y Financieras       0.89      0.90      0.90       800
+       Ciencias Puras y Naturales       0.87      0.86      0.86       800
+  Ciencias Sociales y Humanidades       0.91      0.90      0.90       800
+             Ciencias de la Salud       0.89      0.92      0.90       799
+   Fuerzas de Seguridad y Defensa       0.92      0.90      0.91       800
+          Ingeniería y Tecnología       0.96      0.97      0.96       800
+
+                         accuracy                           0.92      6399
+                        macro avg       0.92      0.92      0.92      6399
+                     weighted avg       0.92      0.92      0.92      6399
+
+2026-12-16 11:10:13,687 | INFO | Calculando SHAP values para el modelo base XGBoost...
+2026-12-16 11:10:13,948 | INFO | Top 15 features más importantes (SHAP):
+2026-12-16 11:10:13,956 | INFO | 
+                                          feature  shap_importance
+ratio_disciplina_organizacion_vs_liderazgo_social         0.384622
+                                 perfil_humanista         0.312143
+                             liderazgo_social_std         0.285423
+                     disciplina_organizacion_mean         0.219796
+                             inter_calculo_logica         0.190998
+                                   ratio_stem_hum         0.183490
+                          diff_verbal_vs_mecanico         0.182548
+                diff_mecanico_vs_liderazgo_social         0.180541
+                diff_logica_abstracta_vs_mecanico         0.178672
+                           diff_verbal_vs_calculo         0.168138
+               ratio_logica_abstracta_vs_mecanico         0.167353
+         diff_mecanico_vs_disciplina_organizacion         0.163971
+ diff_disciplina_organizacion_vs_liderazgo_social         0.158201
+        diff_logica_abstracta_vs_liderazgo_social         0.155291
+                           inter_verbal_liderazgo         0.152979
+2026-12-16 11:10:14,601 | INFO |    Guardado modelos/shap_explainer_areas.pkl (0.82 MB)
+2026-12-16 11:10:14,779 | INFO | ✅ Modelo de ÁREAS guardado en ./modelos/
+2026-12-16 11:10:14,781 | INFO | 
+======================================================================
+2026-12-16 11:10:14,781 | INFO | FASE 5: Modelos de CARRERAS ESPECÍFICAS por área (jerárquico)
+2026-12-16 11:10:14,781 | INFO | ======================================================================
+2026-12-16 11:10:14,786 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 11:10:14,786 | INFO |   Área: Artes y Diseño
+2026-12-16 11:10:14,998 | INFO |   Datos: 4,000 | Carreras: 4
+2026-12-16 11:10:15,002 | INFO |   → Stacking Ensemble compacto (sin duplicar búsqueda Optuna)
+2026-12-16 11:10:15,004 | INFO |    [Artes y Diseño] Fold 1/4...
+2026-12-16 11:10:17,151 | INFO |    [Artes y Diseño] Avance fold 1 (XGB val acc): 0.2500
+2026-12-16 11:10:17,151 | INFO |    [Artes y Diseño] Fold 2/4...
+2026-12-16 11:10:19,172 | INFO |    [Artes y Diseño] Avance fold 2 (XGB val acc): 0.2612
+2026-12-16 11:10:19,172 | INFO |    [Artes y Diseño] Fold 3/4...
+2026-12-16 11:10:21,116 | INFO |    [Artes y Diseño] Avance fold 3 (XGB val acc): 0.2475
+2026-12-16 11:10:21,116 | INFO |    [Artes y Diseño] Fold 4/4...
+2026-12-16 11:10:23,355 | INFO |    [Artes y Diseño] Avance fold 4 (XGB val acc): 0.2537
+2026-12-16 11:10:23,355 | INFO |    [Artes y Diseño] Entrenando modelos base sobre datos completos...
+2026-12-16 11:10:26,797 | INFO |   Accuracy Top-1: 0.2725 (27.25%) | Top-3: 0.7400 | LogLoss: 1.3878
+2026-12-16 11:10:26,799 | INFO |   Perfiles ambiguos: 800 (100.0%)
+2026-12-16 11:10:26,799 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 11:10:26,799 | INFO |   Área: Ciencias Agrícolas
+2026-12-16 11:10:26,845 | INFO |   Datos: 4,000 | Carreras: 2
+2026-12-16 11:10:26,850 | INFO |   → XGBoost calibrado compacto
+2026-12-16 11:10:27,597 | INFO |   Accuracy Top-1: 0.5000 (50.00%) | Top-3: 0.5000 | LogLoss: 0.6930
+2026-12-16 11:10:27,597 | INFO |   Perfiles ambiguos: 0 (0.0%)
+2026-12-16 11:10:27,598 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 11:10:27,598 | INFO |   Área: Ciencias Económicas y Financieras
+2026-12-16 11:10:27,631 | INFO |   Datos: 4,000 | Carreras: 5
+2026-12-16 11:10:27,638 | INFO |   → Stacking Ensemble compacto (sin duplicar búsqueda Optuna)
+2026-12-16 11:10:27,641 | INFO |    [Ciencias Económicas y Financieras] Fold 1/4...
+2026-12-16 11:10:30,069 | INFO |    [Ciencias Económicas y Financieras] Avance fold 1 (XGB val acc): 0.2075
+2026-12-16 11:10:30,069 | INFO |    [Ciencias Económicas y Financieras] Fold 2/4...
+2026-12-16 11:10:32,506 | INFO |    [Ciencias Económicas y Financieras] Avance fold 2 (XGB val acc): 0.1888
+2026-12-16 11:10:32,506 | INFO |    [Ciencias Económicas y Financieras] Fold 3/4...
+2026-12-16 11:10:35,426 | INFO |    [Ciencias Económicas y Financieras] Avance fold 3 (XGB val acc): 0.2000
+2026-12-16 11:10:35,426 | INFO |    [Ciencias Económicas y Financieras] Fold 4/4...
+2026-12-16 11:10:38,307 | INFO |    [Ciencias Económicas y Financieras] Avance fold 4 (XGB val acc): 0.1913
+2026-12-16 11:10:38,307 | INFO |    [Ciencias Económicas y Financieras] Entrenando modelos base sobre datos completos...
+2026-12-16 11:10:42,354 | INFO |   Accuracy Top-1: 0.2263 (22.62%) | Top-3: 0.6150 | LogLoss: 1.6117
+2026-12-16 11:10:42,354 | INFO |   Perfiles ambiguos: 800 (100.0%)
+2026-12-16 11:10:42,354 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 11:10:42,354 | INFO |   Área: Ciencias Puras y Naturales
+2026-12-16 11:10:42,398 | INFO |   Datos: 3,996 | Carreras: 6
+2026-12-16 11:10:42,399 | INFO |   → Stacking Ensemble compacto (sin duplicar búsqueda Optuna)
+2026-12-16 11:10:42,405 | INFO |    [Ciencias Puras y Naturales] Fold 1/4...
+2026-12-16 11:10:45,281 | INFO |    [Ciencias Puras y Naturales] Avance fold 1 (XGB val acc): 0.1602
+2026-12-16 11:10:45,281 | INFO |    [Ciencias Puras y Naturales] Fold 2/4...
+2026-12-16 11:10:48,262 | INFO |    [Ciencias Puras y Naturales] Avance fold 2 (XGB val acc): 0.1715
+2026-12-16 11:10:48,262 | INFO |    [Ciencias Puras y Naturales] Fold 3/4...
+2026-12-16 11:10:51,175 | INFO |    [Ciencias Puras y Naturales] Avance fold 3 (XGB val acc): 0.1665
+2026-12-16 11:10:51,175 | INFO |    [Ciencias Puras y Naturales] Fold 4/4...
+2026-12-16 11:10:54,118 | INFO |    [Ciencias Puras y Naturales] Avance fold 4 (XGB val acc): 0.1815
+2026-12-16 11:10:54,118 | INFO |    [Ciencias Puras y Naturales] Entrenando modelos base sobre datos completos...
+2026-12-16 11:10:58,596 | INFO |   Accuracy Top-1: 0.1762 (17.62%) | Top-3: 0.5262 | LogLoss: 1.7949
+2026-12-16 11:10:58,596 | INFO |   Perfiles ambiguos: 800 (100.0%)
+2026-12-16 11:10:58,596 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 11:10:58,596 | INFO |   Área: Ciencias Sociales y Humanidades
+2026-12-16 11:10:58,651 | INFO |   Datos: 4,000 | Carreras: 8
+2026-12-16 11:10:58,657 | INFO |   → Stacking Ensemble compacto (sin duplicar búsqueda Optuna)
+2026-12-16 11:10:58,658 | INFO |    [Ciencias Sociales y Humanidades] Fold 1/4...
+2026-12-16 11:11:02,522 | INFO |    [Ciencias Sociales y Humanidades] Avance fold 1 (XGB val acc): 0.1313
+2026-12-16 11:11:02,522 | INFO |    [Ciencias Sociales y Humanidades] Fold 2/4...
+2026-12-16 11:11:06,885 | INFO |    [Ciencias Sociales y Humanidades] Avance fold 2 (XGB val acc): 0.1087
+2026-12-16 11:11:06,885 | INFO |    [Ciencias Sociales y Humanidades] Fold 3/4...
+2026-12-16 11:11:11,145 | INFO |    [Ciencias Sociales y Humanidades] Avance fold 3 (XGB val acc): 0.1412
+2026-12-16 11:11:11,145 | INFO |    [Ciencias Sociales y Humanidades] Fold 4/4...
+2026-12-16 11:11:14,925 | INFO |    [Ciencias Sociales y Humanidades] Avance fold 4 (XGB val acc): 0.1175
+2026-12-16 11:11:14,925 | INFO |    [Ciencias Sociales y Humanidades] Entrenando modelos base sobre datos completos...
+2026-12-16 11:11:20,149 | INFO |   Accuracy Top-1: 0.1275 (12.75%) | Top-3: 0.3825 | LogLoss: 2.0978
+2026-12-16 11:11:20,149 | INFO |   Perfiles ambiguos: 800 (100.0%)
+2026-12-16 11:11:20,149 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 11:11:20,149 | INFO |   Área: Ciencias de la Salud
+2026-12-16 11:11:20,196 | INFO |   Datos: 3,996 | Carreras: 6
+2026-12-16 11:11:20,200 | INFO |   → Stacking Ensemble compacto (sin duplicar búsqueda Optuna)
+2026-12-16 11:11:20,202 | INFO |    [Ciencias de la Salud] Fold 1/4...
+2026-12-16 11:11:23,030 | INFO |    [Ciencias de la Salud] Avance fold 1 (XGB val acc): 0.1815
+2026-12-16 11:11:23,030 | INFO |    [Ciencias de la Salud] Fold 2/4...
+2026-12-16 11:11:25,883 | INFO |    [Ciencias de la Salud] Avance fold 2 (XGB val acc): 0.1765
+2026-12-16 11:11:25,883 | INFO |    [Ciencias de la Salud] Fold 3/4...
+2026-12-16 11:11:28,822 | INFO |    [Ciencias de la Salud] Avance fold 3 (XGB val acc): 0.1539
+2026-12-16 11:11:28,823 | INFO |    [Ciencias de la Salud] Fold 4/4...
+2026-12-16 11:11:31,708 | INFO |    [Ciencias de la Salud] Avance fold 4 (XGB val acc): 0.1564
+2026-12-16 11:11:31,708 | INFO |    [Ciencias de la Salud] Entrenando modelos base sobre datos completos...
+2026-12-16 11:11:36,438 | INFO |   Accuracy Top-1: 0.1700 (17.00%) | Top-3: 0.5100 | LogLoss: 1.7971
+2026-12-16 11:11:36,438 | INFO |   Perfiles ambiguos: 800 (100.0%)
+2026-12-16 11:11:36,438 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 11:11:36,438 | INFO |   Área: Fuerzas de Seguridad y Defensa
+2026-12-16 11:11:36,493 | INFO |   Datos: 4,000 | Carreras: 4
+2026-12-16 11:11:36,497 | INFO |   → Stacking Ensemble compacto (sin duplicar búsqueda Optuna)
+2026-12-16 11:11:36,499 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 1/4...
+2026-12-16 11:11:38,805 | INFO |    [Fuerzas de Seguridad y Defensa] Avance fold 1 (XGB val acc): 0.2662
+2026-12-16 11:11:38,805 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 2/4...
+2026-12-16 11:11:40,969 | INFO |    [Fuerzas de Seguridad y Defensa] Avance fold 2 (XGB val acc): 0.2462
+2026-12-16 11:11:40,969 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 3/4...
+2026-12-16 11:11:43,212 | INFO |    [Fuerzas de Seguridad y Defensa] Avance fold 3 (XGB val acc): 0.2400
+2026-12-16 11:11:43,214 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 4/4...
+2026-12-16 11:11:45,233 | INFO |    [Fuerzas de Seguridad y Defensa] Avance fold 4 (XGB val acc): 0.2500
+2026-12-16 11:11:45,233 | INFO |    [Fuerzas de Seguridad y Defensa] Entrenando modelos base sobre datos completos...
+2026-12-16 11:11:48,537 | INFO |   Accuracy Top-1: 0.2487 (24.88%) | Top-3: 0.7325 | LogLoss: 1.3970
+2026-12-16 11:11:48,537 | INFO |   Perfiles ambiguos: 800 (100.0%)
+2026-12-16 11:11:48,539 | INFO | 
+──────────────────────────────────────────────────
+2026-12-16 11:11:48,539 | INFO |   Área: Ingeniería y Tecnología
+2026-12-16 11:11:48,600 | INFO |   Datos: 4,000 | Carreras: 8
+2026-12-16 11:11:48,604 | INFO |   → Stacking Ensemble compacto (sin duplicar búsqueda Optuna)
+2026-12-16 11:11:48,606 | INFO |    [Ingeniería y Tecnología] Fold 1/4...
+2026-12-16 11:11:52,384 | INFO |    [Ingeniería y Tecnología] Avance fold 1 (XGB val acc): 0.2275
+2026-12-16 11:11:52,384 | INFO |    [Ingeniería y Tecnología] Fold 2/4...
+2026-12-16 11:11:56,007 | INFO |    [Ingeniería y Tecnología] Avance fold 2 (XGB val acc): 0.2575
+2026-12-16 11:11:56,007 | INFO |    [Ingeniería y Tecnología] Fold 3/4...
+2026-12-16 11:11:59,875 | INFO |    [Ingeniería y Tecnología] Avance fold 3 (XGB val acc): 0.2487
+2026-12-16 11:11:59,875 | INFO |    [Ingeniería y Tecnología] Fold 4/4...
+2026-12-16 11:12:03,756 | INFO |    [Ingeniería y Tecnología] Avance fold 4 (XGB val acc): 0.2500
+2026-12-16 11:12:03,756 | INFO |    [Ingeniería y Tecnología] Entrenando modelos base sobre datos completos...
+2026-12-16 11:12:09,396 | INFO |   Accuracy Top-1: 0.2650 (26.50%) | Top-3: 0.4938 | LogLoss: 1.7256
+2026-12-16 11:12:09,396 | INFO |   Perfiles ambiguos: 702 (87.8%)
+2026-12-16 11:12:10,641 | INFO | 
+✅ Modelos de CARRERAS guardados en ./modelos/
+2026-12-16 11:12:10,641 | INFO | 
+======================================================================
+2026-12-16 11:12:10,641 | INFO | FASE 6: Reporte final y peso de modelos
+2026-12-16 11:12:10,641 | INFO | ======================================================================
+2026-12-16 11:12:10,643 | INFO |    Archivo: modelos/meta_modelo_areas.pkl          ->   0.00 MB
+2026-12-16 11:12:10,643 | INFO |    Archivo: modelos/bases_areas.pkl                ->   1.24 MB
+2026-12-16 11:12:10,643 | INFO |    Archivo: modelos/scaler_meta_areas.pkl          ->   0.00 MB
+2026-12-16 11:12:10,643 | INFO |    Archivo: modelos/encoder_areas.pkl              ->   0.00 MB
+2026-12-16 11:12:10,643 | INFO |    Archivo: modelos/encoders_features.pkl          ->   0.00 MB
+2026-12-16 11:12:10,643 | INFO |    Archivo: modelos/modelos_carrera_por_area.pkl   ->  10.79 MB
+2026-12-16 11:12:10,643 | INFO |    Archivo: modelos/shap_explainer_areas.pkl       ->   0.82 MB
+2026-12-16 11:12:10,644 | INFO |    PESO TOTAL EN ./modelos/                ->  12.85 MB
+2026-12-16 11:12:10,645 | INFO | 
+{
+  "fecha_entrenamiento": "2026-12-16T11:12:10.644714",
+  "dataset_filas": 31992,
+  "n_areas": 8,
+  "features_engineered": 70,
+  "peso_total_modelos_mb": 12.85,
+  "pesos_archivos_mb": {
+    "modelos/meta_modelo_areas.pkl": 0.0,
+    "modelos/bases_areas.pkl": 1.24,
+    "modelos/scaler_meta_areas.pkl": 0.0,
+    "modelos/encoder_areas.pkl": 0.0,
+    "modelos/encoders_features.pkl": 0.0,
+    "modelos/modelos_carrera_por_area.pkl": 10.79,
+    "modelos/shap_explainer_areas.pkl": 0.82
+  },
+  "modelo_areas": {
+    "accuracy_top1": 0.9231,
+    "accuracy_top3": 0.9961,
+    "log_loss": 0.245,
+    "pct_ambiguos": 0.3
+  },
+  "modelos_carreras": {
+    "Artes y Diseño": {
+      "n_datos": 4000,
+      "n_carreras": 4,
+      "accuracy_top1": 0.2725,
+      "accuracy_top3": 0.74,
+      "log_loss": 1.3878,
+      "pct_ambiguos": 100.0
+    },
+    "Ciencias Agrícolas": {
+      "n_datos": 4000,
+      "n_carreras": 2,
+      "accuracy_top1": 0.5,
+      "accuracy_top3": 0.5,
+      "log_loss": 0.693,
+      "pct_ambiguos": 0.0
+    },
+    "Ciencias Económicas y Financieras": {
+      "n_datos": 4000,
+      "n_carreras": 5,
+      "accuracy_top1": 0.2263,
+      "accuracy_top3": 0.615,
+      "log_loss": 1.6117,
+      "pct_ambiguos": 100.0
+    },
+    "Ciencias Puras y Naturales": {
+      "n_datos": 3996,
+      "n_carreras": 6,
+      "accuracy_top1": 0.1762,
+      "accuracy_top3": 0.5262,
+      "log_loss": 1.7949,
+      "pct_ambiguos": 100.0
+    },
+    "Ciencias Sociales y Humanidades": {
+      "n_datos": 4000,
+      "n_carreras": 8,
+      "accuracy_top1": 0.1275,
+      "accuracy_top3": 0.3825,
+      "log_loss": 2.0978,
+      "pct_ambiguos": 100.0
+    },
+    "Ciencias de la Salud": {
+      "n_datos": 3996,
+      "n_carreras": 6,
+      "accuracy_top1": 0.17,
+      "accuracy_top3": 0.51,
+      "log_loss": 1.7971,
+      "pct_ambiguos": 100.0
+    },
+    "Fuerzas de Seguridad y Defensa": {
+      "n_datos": 4000,
+      "n_carreras": 4,
+      "accuracy_top1": 0.2487,
+      "accuracy_top3": 0.7325,
+      "log_loss": 1.397,
+      "pct_ambiguos": 100.0
+    },
+    "Ingeniería y Tecnología": {
+      "n_datos": 4000,
+      "n_carreras": 8,
+      "accuracy_top1": 0.265,
+      "accuracy_top3": 0.4938,
+      "log_loss": 1.7256,
+      "pct_ambiguos": 87.8
+    }
+  }
+}
+2026-12-16 11:12:10,646 | INFO | 
+╔══════════════════════════════════════════════════════════════════╗
+2026-12-16 11:12:10,646 | INFO | ║                🎓 ENTRENAMIENTO COMPLETADO CON ÉXITO              ║
+2026-12-16 11:12:10,646 | INFO | ║  Accuracy áreas  : 0.9231 (92.31%)                               ║
+2026-12-16 11:12:10,646 | INFO | ║  Top-3 áreas    : 0.9961 (99.61%)                                ║
+2026-12-16 11:12:10,646 | INFO | ║  Peso total      : 12.85 MB                                      ║
+2026-12-16 11:12:10,646 | INFO | ║  Artefactos en   : ./modelos/                                    ║
+2026-12-16 11:12:10,646 | INFO | ║  Log guardado en : logs/entrenamiento_20261216_110258.log        ║
+2026-12-16 11:12:10,646 | INFO | ╚══════════════════════════════════════════════════════════════════╝

@@ -1,0 +1,76 @@
+2026-12-16 19:33:10,458 | INFO | Dataset: 63,996 filas x 826 columnas
+2026-12-16 19:33:21,684 | INFO | Features: 81
+2026-12-16 19:33:21,825 | INFO |    [AREAS] Fold 1/5
+2026-12-16 19:34:35,546 | INFO |    [AREAS] Fold 2/5
+2026-12-16 19:35:44,026 | INFO |    [AREAS] Fold 3/5
+2026-12-16 19:36:49,761 | INFO |    [AREAS] Fold 4/5
+2026-12-16 19:38:06,054 | INFO |    [AREAS] Fold 5/5
+2026-12-16 19:40:41,297 | INFO | ÁREAS: {'accuracy_top1': 0.717, 'accuracy_top3': 0.9642, 'log_loss': 0.7558, 'pct_ambiguos': 18.5}
+2026-12-16 19:40:41,324 | INFO | 
+                                   precision    recall  f1-score   support
+
+                   Artes y Diseño       0.96      0.96      0.96      1600
+               Ciencias Agrícolas       0.69      0.71      0.70      1600
+Ciencias Económicas y Financieras       0.68      0.70      0.69      1600
+       Ciencias Puras y Naturales       0.61      0.60      0.60      1600
+  Ciencias Sociales y Humanidades       0.78      0.74      0.76      1600
+             Ciencias de la Salud       0.69      0.70      0.70      1600
+   Fuerzas de Seguridad y Defensa       0.65      0.70      0.68      1600
+          Ingeniería y Tecnología       0.68      0.63      0.65      1600
+
+                         accuracy                           0.72     12800
+                        macro avg       0.72      0.72      0.72     12800
+                     weighted avg       0.72      0.72      0.72     12800
+
+2026-12-16 19:40:43,569 | INFO | Área: Artes y Diseño | datos: 8,000 | carreras: 4
+2026-12-16 19:40:43,582 | INFO |    [Artes y Diseño] Fold 1/5
+2026-12-16 19:40:46,291 | INFO |    [Artes y Diseño] Fold 2/5
+2026-12-16 19:40:48,468 | INFO |    [Artes y Diseño] Fold 3/5
+2026-12-16 19:40:50,492 | INFO |    [Artes y Diseño] Fold 4/5
+2026-12-16 19:40:52,825 | INFO |    [Artes y Diseño] Fold 5/5
+2026-12-16 19:40:58,700 | INFO |   {'n_datos': 8000, 'n_carreras': 4, 'accuracy_top1': 0.5619, 'accuracy_top3': 0.9475, 'log_loss': 1.04, 'pct_ambiguos': 39.8}
+2026-12-16 19:40:58,715 | INFO | Área: Ciencias Agrícolas | datos: 8,000 | carreras: 2
+2026-12-16 19:40:59,721 | INFO |   {'n_datos': 8000, 'n_carreras': 2, 'accuracy_top1': 0.6781, 'accuracy_top3': 1.0, 'log_loss': 0.5933, 'pct_ambiguos': 0.0}
+2026-12-16 19:40:59,733 | INFO | Área: Ciencias Económicas y Financieras | datos: 8,000 | carreras: 5
+2026-12-16 19:40:59,748 | INFO |    [Ciencias Económicas y Financieras] Fold 1/5
+2026-12-16 19:41:01,878 | INFO |    [Ciencias Económicas y Financieras] Fold 2/5
+2026-12-16 19:41:04,311 | INFO |    [Ciencias Económicas y Financieras] Fold 3/5
+2026-12-16 19:41:06,361 | INFO |    [Ciencias Económicas y Financieras] Fold 4/5
+2026-12-16 19:41:08,640 | INFO |    [Ciencias Económicas y Financieras] Fold 5/5
+2026-12-16 19:41:13,758 | INFO |   {'n_datos': 8000, 'n_carreras': 5, 'accuracy_top1': 0.5944, 'accuracy_top3': 0.9387, 'log_loss': 0.9355, 'pct_ambiguos': 40.4}
+2026-12-16 19:41:13,772 | INFO | Área: Ciencias Puras y Naturales | datos: 7,998 | carreras: 6
+2026-12-16 19:41:13,780 | INFO |    [Ciencias Puras y Naturales] Fold 1/5
+2026-12-16 19:41:15,857 | INFO |    [Ciencias Puras y Naturales] Fold 2/5
+2026-12-16 19:41:17,781 | INFO |    [Ciencias Puras y Naturales] Fold 3/5
+2026-12-16 19:41:19,702 | INFO |    [Ciencias Puras y Naturales] Fold 4/5
+2026-12-16 19:41:21,635 | INFO |    [Ciencias Puras y Naturales] Fold 5/5
+2026-12-16 19:41:26,646 | INFO |   {'n_datos': 7998, 'n_carreras': 6, 'accuracy_top1': 0.5356, 'accuracy_top3': 0.8569, 'log_loss': 1.1826, 'pct_ambiguos': 68.9}
+2026-12-16 19:41:26,665 | INFO | Área: Ciencias Sociales y Humanidades | datos: 8,000 | carreras: 8
+2026-12-16 19:41:26,675 | INFO |    [Ciencias Sociales y Humanidades] Fold 1/5
+2026-12-16 19:41:28,539 | INFO |    [Ciencias Sociales y Humanidades] Fold 2/5
+2026-12-16 19:41:30,301 | INFO |    [Ciencias Sociales y Humanidades] Fold 3/5
+2026-12-16 19:41:32,126 | INFO |    [Ciencias Sociales y Humanidades] Fold 4/5
+2026-12-16 19:41:33,993 | INFO |    [Ciencias Sociales y Humanidades] Fold 5/5
+2026-12-16 19:41:38,991 | INFO |   {'n_datos': 8000, 'n_carreras': 8, 'accuracy_top1': 0.4881, 'accuracy_top3': 0.8, 'log_loss': 1.4513, 'pct_ambiguos': 78.8}
+2026-12-16 19:41:39,009 | INFO | Área: Ciencias de la Salud | datos: 7,998 | carreras: 6
+2026-12-16 19:41:39,015 | INFO |    [Ciencias de la Salud] Fold 1/5
+2026-12-16 19:41:41,246 | INFO |    [Ciencias de la Salud] Fold 2/5
+2026-12-16 19:41:43,415 | INFO |    [Ciencias de la Salud] Fold 3/5
+2026-12-16 19:41:45,516 | INFO |    [Ciencias de la Salud] Fold 4/5
+2026-12-16 19:41:47,583 | INFO |    [Ciencias de la Salud] Fold 5/5
+2026-12-16 19:41:52,992 | INFO |   {'n_datos': 7998, 'n_carreras': 6, 'accuracy_top1': 0.5956, 'accuracy_top3': 0.8919, 'log_loss': 1.0549, 'pct_ambiguos': 54.9}
+2026-12-16 19:41:53,006 | INFO | Área: Fuerzas de Seguridad y Defensa | datos: 8,000 | carreras: 4
+2026-12-16 19:41:53,016 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 1/5
+2026-12-16 19:41:55,502 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 2/5
+2026-12-16 19:41:57,949 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 3/5
+2026-12-16 19:42:00,207 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 4/5
+2026-12-16 19:42:02,633 | INFO |    [Fuerzas de Seguridad y Defensa] Fold 5/5
+2026-12-16 19:42:27,141 | INFO |   {'n_datos': 8000, 'n_carreras': 4, 'accuracy_top1': 0.5, 'accuracy_top3': 0.9169, 'log_loss': 1.1463, 'pct_ambiguos': 53.8}
+2026-12-16 19:42:27,218 | INFO | Área: Ingeniería y Tecnología | datos: 8,000 | carreras: 8
+2026-12-16 19:42:27,299 | INFO |    [Ingeniería y Tecnología] Fold 1/5
+2026-12-16 19:42:29,707 | INFO |    [Ingeniería y Tecnología] Fold 2/5
+2026-12-16 19:42:31,428 | INFO |    [Ingeniería y Tecnología] Fold 3/5
+2026-12-16 19:42:32,880 | INFO |    [Ingeniería y Tecnología] Fold 4/5
+2026-12-16 19:42:34,281 | INFO |    [Ingeniería y Tecnología] Fold 5/5
+2026-12-16 19:42:36,864 | INFO |   {'n_datos': 8000, 'n_carreras': 8, 'accuracy_top1': 0.565, 'accuracy_top3': 0.8644, 'log_loss': 1.1816, 'pct_ambiguos': 67.8}
+2026-12-16 19:42:38,953 | INFO | Tamaño de ./modelos: 35.2 MB

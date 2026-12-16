@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api_con_jwt/wsgi.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{dataset_vocacional_elite.csv,catboost_info/**,logs/**,entrenador.py,convert_to_dataset.py,insert_respuestas_v2.txt}"
+    }
+  }
+}

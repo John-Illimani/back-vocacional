@@ -1,0 +1,36 @@
+2026-12-16 16:01:18,124 | INFO | ======================================================================
+2026-12-16 16:01:18,124 | INFO | FASE 1: Carga y validación del dataset
+2026-12-16 16:01:18,126 | INFO | ======================================================================
+2026-12-16 16:01:20,314 | INFO | Dataset cargado: 31,992 filas x 825 columnas
+2026-12-16 16:01:20,318 | INFO | Áreas únicas: 8 | Carreras únicas: 43
+2026-12-16 16:01:20,318 | INFO | ======================================================================
+2026-12-16 16:01:20,321 | INFO | FASE 2 y 3: Preprocesamiento y Feature Engineering avanzado
+2026-12-16 16:01:20,321 | INFO | ======================================================================
+2026-12-16 16:01:31,804 | INFO | Features raw: 823 | Features engineered: 103
+2026-12-16 16:01:31,809 | INFO | ======================================================================
+2026-12-16 16:01:31,809 | INFO | FASE 4: Entrenamiento Modelo de ÁREAS (Random Forest Calibrado)
+2026-12-16 16:01:31,809 | INFO | ======================================================================
+2026-12-16 16:01:53,333 | INFO | CV (5-fold) Random Forest Áreas: 0.9219 (+/- 0.0037)
+2026-12-16 16:02:10,767 | INFO | Áreas -> Top-1: 0.9241 | Top-3: 0.9962 | Log-Loss: 0.2701 | Ambiguos: 44
+2026-12-16 16:02:10,774 | INFO | 
+                                   precision    recall  f1-score   support
+
+                   Artes y Diseño       0.99      0.99      0.99       800
+               Ciencias Agrícolas       0.95      0.95      0.95       800
+Ciencias Económicas y Financieras       0.89      0.90      0.90       800
+       Ciencias Puras y Naturales       0.86      0.86      0.86       800
+  Ciencias Sociales y Humanidades       0.91      0.89      0.90       800
+             Ciencias de la Salud       0.90      0.92      0.91       799
+   Fuerzas de Seguridad y Defensa       0.92      0.90      0.91       800
+          Ingeniería y Tecnología       0.97      0.97      0.97       800
+
+                         accuracy                           0.92      6399
+                        macro avg       0.92      0.92      0.92      6399
+                     weighted avg       0.92      0.92      0.92      6399
+
+2026-12-16 16:02:18,590 | INFO | Artefactos de ÁREAS guardados en ./modelos/
+2026-12-16 16:02:18,590 | INFO | ======================================================================
+2026-12-16 16:02:18,590 | INFO | FASE 5: Entrenamiento Modelos de CARRERAS por área (Random Forest)
+2026-12-16 16:02:18,590 | INFO | ======================================================================
+2026-12-16 16:02:18,647 | INFO | Modelos de CARRERAS guardados en modelos/modelos_carrera_por_area.pkl (0.00 MB)
+2026-12-16 16:02:18,652 | INFO | Entrenamiento completado. Resumen en ./modelos/resumen_entrenamiento.json
