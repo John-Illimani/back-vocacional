@@ -25,7 +25,12 @@ SECRET_KEY = 'django-insecure-6hg1wz_$i^))!&b-6@&x&@n(b%r9m-p*wz%pm*#4z$g=sw*%xd
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "back-vocacional.vercel.app",
+    ".vercel.app",
+    "localhost",
+    "127.0.0.1",
+]
 
 
 
@@ -74,6 +79,7 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "https://descubre-tu-carrera.pages.dev",
 ]
+
 
 
 ROOT_URLCONF = 'api_con_jwt.urls'
